@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>几何贪吃蛇</title>
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <header class="hud">
+      <div class="brand">
+        <h1>几何贪吃蛇</h1>
+        <p class="tag">几何棋盘，键盘操作</p>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>分数</dt>
+          <dd id="score">0</dd>
+        </div>
+        <div>
+          <dt>连击</dt>
+          <dd id="combo">×1</dd>
+        </div>
+        <div>
+          <dt>档位</dt>
+          <dd id="level">1</dd>
+        </div>
+        <div>
+          <dt>最高</dt>
+          <dd id="best">0</dd>
+        </div>
+      </dl>
+      <div class="meter" aria-hidden="true"><span id="combo-meter"></span></div>
+      <p id="chips" class="chips"></p>
+      <div class="actions">
+        <button type="button" id="pause-btn" disabled>暂停</button>
+        <button type="button" id="mute-btn">关闭声音</button>
+      </div>
+    </header>
+    <main>
+      <canvas id="board" width="800" height="800" aria-hidden="true"></canvas>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </main>
+
+    <dialog id="dialog-ready" aria-labelledby="ready-title">
+      <h2 id="ready-title">开始游戏</h2>
+      <p>吃到圆点变长。连续吃会提高连击，每 5 个升一档，蛇会越来越快。</p>
+      <ul>
+        <li>方向键或 WASD 转向</li>
+        <li>空格暂停，回车开始或重开</li>
+        <li>圆环是护盾，菱形会缩短，三角会缓速</li>
+      </ul>
+      <button type="button" id="start-btn" class="primary">开始游戏</button>
+    </dialog>
+
+    <dialog id="dialog-pause" aria-labelledby="pause-title">
+      <h2 id="pause-title">已暂停</h2>
+      <p id="pause-summary"></p>
+      <button type="button" id="resume-btn" class="primary">继续</button>
+    </dialog>
+
+    <dialog id="dialog-over" aria-labelledby="over-title">
+      <h2 id="over-title">游戏结束</h2>
+      <p id="over-summary"></p>
+      <button type="button" id="retry-btn" class="primary">再来一局</button>
+    </dialog>
+
+    <script src="js/state.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
